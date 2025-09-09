@@ -19,13 +19,17 @@ export const ChatBox = () => {
         minHeight: 0,
       }}
     >
-      <Box sx={{ 
-        flex: 1, 
-        overflowY: "auto",
-        display: "flex",
-        flexDirection: "column",
-        gap: 1.5,
-      }}>
+      <Box
+        sx={{
+          flex: 1,
+          overflowY: "auto",
+          display: "flex",
+          flexDirection: "column",
+          gap: 1.5,
+          scrollbarWidth: "thin",
+          scrollbarColor: "#ccc transparent",
+        }}
+      >
         {messages.map((msg, index) => (
           <Box
             key={index}
