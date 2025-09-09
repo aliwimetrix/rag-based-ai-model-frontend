@@ -1,4 +1,4 @@
-import { MailOutlineOutlined, Search } from "@mui/icons-material";
+import { MailOutlined, Search } from "@mui/icons-material";
 import { InputAdornment, TextField } from "@mui/material";
 import { useState } from "react";
 import { postRequest } from "../helpers/api.helpers";
@@ -19,7 +19,7 @@ export const CustomTextField = () => {
         input: {
           startAdornment: (
             <InputAdornment position="start" sx={{ pr: 0.5 }}>
-              <MailOutlineOutlined sx={{ color: "#1976d2" }} />
+              <MailOutlined sx={{ color: "#1976d2" }} />
             </InputAdornment>
           ),
           endAdornment: (

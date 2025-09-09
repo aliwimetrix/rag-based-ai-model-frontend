@@ -1,5 +1,6 @@
-import { Box, Divider, Drawer, Typography } from "@mui/material";
+import { Box, Button, Divider, Drawer, Typography } from "@mui/material";
 import { CustomReadOnlyButton } from "./custom-readonly-button.component";
+import { DeleteOutline, RefreshOutlined } from "@mui/icons-material";
 
 export const CustomDrawer = ({
   open,
@@ -11,7 +12,9 @@ export const CustomDrawer = ({
   const data = [
     { heading: "Database Status", value: "Connected" },
     { heading: "Total Files Imported", value: "2" },
-    { heading: "Files Name", value: "random_users" },
+    { heading: "File Types", value: ".xlsx" },
+    { heading: "File Names", value: "random_users" },
+    { heading: "Last Updated At", value: "Just Now" },
   ];
   return (
     <Drawer
@@ -31,6 +34,8 @@ export const CustomDrawer = ({
         },
       }}
     >
+        <Button variant="outlined" startIcon={ <RefreshOutlined /> } sx={{ mb: 1 }}>Refresh Data</Button>
+        <Button variant="outlined" startIcon={ <DeleteOutline /> } sx={{ mb: 2.5 }}>Clear Database</Button>
       <Box>
         {data.map((item, index) => (
           <CustomReadOnlyButton
