@@ -1,6 +1,10 @@
 import { Box, Button, Divider, Drawer, Typography } from "@mui/material";
 import { CustomReadOnlyButton } from "./custom-readonly-button.component";
 import { DeleteOutline, RefreshOutlined } from "@mui/icons-material";
+import { socket } from "../main";
+import { useEffect, useState } from "react";
+import { deleteRequest, getRequest } from "../helpers/api.helpers";
+import toast from "react-hot-toast";
 
 export const CustomDrawer = ({
   open,
@@ -9,13 +13,33 @@ export const CustomDrawer = ({
   open: boolean;
   onClose: () => void;
 }) => {
+  const [status, setStatus] = useState<string>("");
+  const [details, setDetails] = useState<Record<string, unknown>>();
+
+  const getDetails = async () => {
+    const response: Record<string, unknown> = await getRequest("get-details");
+    setDetails(response);
+    toast.success("Data Refreshed", {
+      style: { color: "black", fontFamily: "sans-serif" },
+    });
+  };
+
+  socket.on("db_status", (status) => {
+    setStatus(status.Status);
+  });
+
   const data = [
-    { heading: "Database Status", value: "Connected" },
-    { heading: "Total Files Imported", value: "2" },
-    { heading: "File Types", value: ".xlsx" },
-    { heading: "File Names", value: "random_users" },
-    { heading: "Last Updated At", value: "Just Now" },
+    { heading: "Database Status", value: status },
+    { heading: "Imported Files Count", value: details?.filesCount },
+    { heading: "Supported File Types", value: ".xlsx" },
+    { heading: "Imported File Names", value: details?.filesName },
+    { heading: "Last Updated", value: details?.refreshedAt },
   ];
+
+  useEffect(() => {
+    getDetails();
+  }, []);
+
   return (
     <Drawer
       anchor="right"
@@ -23,7 +47,7 @@ export const CustomDrawer = ({
       onClose={onClose}
       PaperProps={{
         sx: {
-          width: 300,
+          width: 370,
           background: "linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%)",
           borderLeft: "1px solid rgba(0,0,0,0.08)",
           backdropFilter: "blur(10px)",
@@ -34,8 +58,28 @@ export const CustomDrawer = ({
         },
       }}
     >
-        <Button variant="outlined" startIcon={ <RefreshOutlined /> } sx={{ mb: 1 }}>Refresh Data</Button>
-        <Button variant="outlined" startIcon={ <DeleteOutline /> } sx={{ mb: 2.5 }}>Clear Database</Button>
+      <Button
+        variant="outlined"
+        startIcon={<RefreshOutlined />}
+        sx={{ mb: 1 }}
+        onClick={getDetails}
+      >
+        Refresh Data
+      </Button>
+      <Button
+        variant="outlined"
+        startIcon={<DeleteOutline />}
+        sx={{ mb: 2.5 }}
+        onClick={async () => {
+          await deleteRequest("delete");
+          toast.success("Database Cleared Successfully", {
+            style: { color: "black", fontFamily: "sans-serif" },
+          });
+          getDetails()
+        }}
+      >
+        Clear Database
+      </Button>
       <Box>
         {data.map((item, index) => (
           <CustomReadOnlyButton

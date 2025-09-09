@@ -36,7 +36,15 @@ const App = () => {
           boxShadow: "0 8px 24px rgba(0,0,0,0.1)",
         }}
       >
-        <Box sx={{ display: "flex", flexDirection: "column", p: 3 }}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            p: 3,
+            height: "100%",
+            minHeight: 0,
+          }}
+        >
           <CustomHeadingLayout heading="ChatBot" />
           <ChatBox />
           <Box
@@ -92,12 +100,14 @@ const App = () => {
                 View RAG Details
               </Button>
             </Box>
-            <Box sx={{ flex: 1, display: "flex", alignItems: "start", mt: 3 }}>
+            <Box
+              sx={{ flex: 1, display: "flex", alignItems: "start", mt: 2.75 }}
+            >
               <Box
                 sx={{
                   width: "100%",
                   border: "2px dashed #1976d2",
-                  padding: !fileName ? "6rem 1rem" : '6rem 5rem',
+                  padding: !fileName ? "6rem 1rem" : "6rem 5rem",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",

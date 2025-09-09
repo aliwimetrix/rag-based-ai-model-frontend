@@ -35,6 +35,7 @@ export const CustomModal = () => {
   const [rows, setRows] = React.useState<typeof importedData>([]);
   const [columns, setColumns] = React.useState<string[]>([]);
   const [loading, setLoading] = React.useState(true);
+  const [buttonLoading, setButtonLoading] = React.useState(false);
   const handleClose = () => setOpen(false);
 
   React.useEffect(() => {
@@ -142,6 +143,7 @@ export const CustomModal = () => {
           >
             {button_labels.map((item, index) => (
               <Button
+                disabled={buttonLoading}
                 key={index}
                 variant="outlined"
                 size="large"
@@ -150,11 +152,16 @@ export const CustomModal = () => {
                   item === "Close"
                     ? handleClose
                     : async () => {
-                        const res: { message: string } = await postRequest("store-embeddings", {
-                          data: embeddings,
-                          fileName,
-                          importedData
-                        });
+                        setButtonLoading(true);
+                        const res: { message: string } = await postRequest(
+                          "store-embeddings",
+                          {
+                            data: embeddings,
+                            fileName,
+                            importedData,
+                          }
+                        );
+                        setButtonLoading(false);
                         toast.success(res.message, {
                           style: { color: "black", fontFamily: "sans-serif" },
                         });
@@ -162,7 +169,15 @@ export const CustomModal = () => {
                       }
                 }
               >
-                {item}
+                {item === "Submit" ? (
+                  buttonLoading ? (
+                    <CircularProgress size={25} color="inherit" />
+                  ) : (
+                    "Submit"
+                  )
+                ) : (
+                  "Close"
+                )}
               </Button>
             ))}
           </Box>

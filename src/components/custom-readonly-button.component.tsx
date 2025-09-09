@@ -2,7 +2,7 @@ import { Box, Button, Typography } from "@mui/material";
 
 type TCustomReadOnlyButtonProps = {
   heading: string;
-  value: string;
+  value: unknown;
 };
 
 export const CustomReadOnlyButton = ({
@@ -15,13 +15,15 @@ export const CustomReadOnlyButton = ({
         display: "flex",
         flexDirection: "column",
         gap: 2,
-        mb: 1
+        mb: 1,
       }}
     >
       <Button
         disableRipple
         fullWidth
         sx={{
+          display: "flex",
+          alignItems: "center",
           justifyContent: "space-between",
           textTransform: "none",
           fontWeight: 500,
@@ -32,7 +34,17 @@ export const CustomReadOnlyButton = ({
         }}
       >
         <Typography color="text.secondary">{heading}</Typography>
-        <Typography sx={{ color: "#1976d2" }}>{value}</Typography>
+        {Array.isArray(value) ? (
+          <Box sx={{ display: "flex", flexDirection: "column" }}>
+            {value.map((item) => (
+              <Typography sx={{ color: "#1976d2" }}>
+                {item as string}
+              </Typography>
+            ))}
+          </Box>
+        ) : (
+          <Typography sx={{ color: "#1976d2" }}>{value as string}</Typography>
+        )}
       </Button>
     </Box>
   );
